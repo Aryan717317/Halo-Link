@@ -20,7 +20,7 @@ Phone ↔ PC file transfer over your local network.
 
 ## What is Halo Link?
 
-Halo Link is a **high-speed, encrypted file transfer tool** that connects your PC to any device over your local Wi-Fi — no cloud, no account, no app install on the receiving device.
+Halo Link is a high-speed local file transfer tool that connects your PC to your phone (or another device) over your local Wi-Fi network.
 
 Launch Halo Link → Scan the QR code with your phone → Transfer files instantly.
 
