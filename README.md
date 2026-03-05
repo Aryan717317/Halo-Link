@@ -1,105 +1,116 @@
 <div align="center">
 
-<img src="assets/appicon.png" width="128" height="128" alt="Halo Link Logo">
+<img src="assets/banner.png" width="600" alt="Halo Link">
 
-# Halo Link
+<br/>
 
-**Next-Gen Local File Transfer**
-Phone ↔ PC • Encrypted • Blazing Fast
+**Seamless. Secure. Instant.**
+<br/>
+Phone ↔ PC file transfer over your local network.
+
+<br/>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go)](https://go.dev)
-[![Platform](https://img.shields.io/badge/Platform-Windows-blue?logo=windows)](https://github.com/HarshalPatel1972/aero/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows-blue?logo=windows)](https://github.com/Aryan717317/Halo-Link/releases)
 
 </div>
 
 ---
 
-## 🚀 Features
+## What is Halo Link?
 
-*   **⚡ Blazing Fast**: 40-100+ MB/s over LAN (device dependent).
-*   **🔒 Zero-Trust Security**: End-to-End Encryption (AES-256-CTR) with P-521 Curve.
-*   **📱 Universal Client**: Works on **any** device (iOS, Android, Mac, Linux) via browser. No app install required on the phone.
-*   **📎 Universal Clipboard**: Instantly share text/links between PC and Phone.
-*   **✨ Modern UI**: Glassmorphism design, "Mini-Mode" for unobtrusive multitasking, and fluid animations.
-*   **📦 Portable or Installed**: Available as a standard Windows Installer (`.exe`) or portable binary.
+Halo Link is a **high-speed, encrypted file transfer tool** that connects your PC to any device over your local Wi-Fi — no cloud, no account, no app install on the receiving device.
+
+Launch Halo Link → Scan the QR code with your phone → Transfer files instantly.
 
 ---
 
-## 📥 Installation
+## Features
 
-### Windows (Recommended)
-1.  Go to the [Releases Page](https://github.com/HarshalPatel1972/aero/releases).
-2.  Download **`Aero_Setup.exe`**.
-3.  Run the installer.
-4.  Launch **Aero** from your desktop or start menu.
-
-### Quick Start
-1.  **Launch Aero** on your PC.
-2.  **Scan the QR Code** with your phone's camera.
-3.  **Drop files** on either device — they transfer instantly.
+| | Feature | Description |
+|---|---|---|
+| ⚡ | **Blazing Fast** | 40–100+ MB/s over LAN (device dependent) |
+| 🔒 | **End-to-End Encrypted** | AES-256-CTR encryption. Keys never leave your devices |
+| 📱 | **No App Required** | Works on any phone (iOS, Android) via the browser |
+| 📎 | **Universal Clipboard** | Copy text on PC, paste on phone — and vice versa |
+| 🎨 | **Modern UI** | Glassmorphism design with Mini-Mode for multitasking |
+| 📦 | **Portable** | Single `.exe` — no installation required |
 
 ---
 
-## 🛡️ Security Model
+## Quick Start
 
-AERO assumes your local network is **hostile**.
+1. **Launch** Halo Link on your PC.
+2. **Scan** the QR code with your phone's camera.
+3. **Drop files** on either device — they transfer instantly.
 
-1.  **Session Key**: Generated locally on launch (never sent to any cloud).
-2.  **Optical Exchange**: The key is transferred via QR code hash fragment (`#key`).
-3.  **E2EE**: Files are encrypted **in the browser** before they leave your phone.
-4.  **No Storage**: Keys are wiped from memory on exit.
+### Download
 
-> **Privacy Promise**: No cloud. No tracking. No history. Your data never leaves your local network.
+Go to the [Releases Page](https://github.com/Aryan717317/Halo-Link/releases) and download **`HaloLink_Setup.exe`** or the portable binary.
 
 ---
 
-## 🏗️ Build From Source
+## Security
+
+Halo Link assumes your local network is **hostile**.
+
+| Step | What Happens |
+|------|--------------|
+| 🔑 **Key Generation** | A unique AES-256 session key is generated locally on every launch |
+| 📷 **Optical Exchange** | The key is embedded in the QR code hash fragment — never sent over the network |
+| 🔐 **E2EE** | Files are encrypted **in the browser** before they leave your phone |
+| 🗑️ **No Persistence** | Keys are wiped from memory on exit. No data is stored or logged |
+
+> **Privacy Promise:** No cloud. No tracking. No history. Your data never leaves your local network.
+
+---
+
+## Build From Source
 
 ### Prerequisites
-*   [Go 1.24+](https://go.dev/dl/)
-*   [Node.js 18+](https://nodejs.org/)
-*   [Wails CLI](https://wails.io/) (`go install github.com/wailsapp/wails/v2/cmd/wails@latest`)
-*   *(Optional)* [NSIS](https://nsis.sourceforge.io/) (for building the installer)
 
-### Build Commands
+- [Go 1.24+](https://go.dev/dl/)
+- [Node.js 18+](https://nodejs.org/)
+- [Wails CLI](https://wails.io/) — `go install github.com/wailsapp/wails/v2/cmd/wails@latest`
+- *(Optional)* [NSIS](https://nsis.sourceforge.io/) for building the installer
+
+### Commands
 
 ```powershell
-# Clone repository
-git clone https://github.com/HarshalPatel1972/aero.git
-cd aero
+# Clone
+git clone https://github.com/Aryan717317/Halo-Link.git
+cd Halo-Link
 
 # Development (Hot Reload)
 wails dev
 
-# Production Build (Auto-Magic)
-# Builds Binary + Installer + Checksums
+# Production Build (Binary + Installer + Checksums)
 .\scripts\build_release.ps1
 ```
 
-### Manual Artifact Generation
-*   **Binary Only**: `wails build -platform windows/amd64 -clean -ldflags "-s -w"`
-*   **Installer**: `makensis build\windows\installer.nsi`
-*   **Icons**: `.\scripts\png2ico.ps1 -SourcePng "build\appicon.png" -DestIco "build\windows\icon.ico"`
+---
+
+## Architecture
+
+| Layer | Technology |
+|-------|------------|
+| **Backend** | Go 1.24 |
+| **Desktop Shell** | Wails v2 |
+| **Frontend** | React 18 + TypeScript |
+| **Styling** | Tailwind CSS + Framer Motion |
+| **Encryption** | WebCrypto API (browser) + `crypto/cipher` (Go) |
+| **Transport** | WebSocket + HTTP Multipart Streaming |
 
 ---
 
-## 🔧 Architecture
-
-| Component | Tech Stack |
-|-----------|------------|
-| **Core** | Go (Golang) 1.24 |
-| **GUI** | Wails v2 + React + TypeScript |
-| **Styling** | TailwindCSS + Framer Motion |
-| **Crypto** | WebCrypto API (Frontend) + `crypto/cipher` (Backend) |
-| **Protocol** | Custom HTTP Multipart Stream over TCP |
-
----
-
-## 📄 License
+## License
 
 MIT License — See [LICENSE](LICENSE) for details.
 
 <div align="center">
+<br/>
 <b>Built for Speed. Designed for Privacy.</b>
+<br/><br/>
+<img src="assets/appicon.png" width="48" alt="Halo Link Icon">
 </div>
